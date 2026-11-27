@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Character Voice Studio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="app-shell">
+  <aside class="sidebar">
+    <div class="brand"><div class="brand-mark">CV</div><div><b>VOICE STUDIO</b><small>CHARACTER LAB</small></div></div>
+    <div class="side-label">الاستوديو</div>
+    <button class="nav active"><span>◉</span> توليد الصوت</button>
+    <div class="side-bottom"><div class="status-dot"></div><span>استوديو الشخصيات</span><small>v1.0</small></div>
+  </aside>
+
+  <main class="main">
+    <header class="topbar">
+      <div><div class="eyebrow">CHARACTER VOICE WORKSPACE</div><h1>استوديو الأصوات</h1><p>اختار الشخصية، اكتب الحوار، وخلّيها تتكلم.</p></div>
+      <div class="top-pill"><i></i> جاهز للإنتاج</div>
+    </header>
+
+    <section class="workspace">
+      <div class="section-head"><div><span class="step">01</span><div><h2>اختار الشخصية</h2><p>كل شخصية لها صوتها وإعداداتها الخاصة</p></div></div><button id="addCharacter" class="outline-btn">＋ إضافة شخصية</button></div>
+      <div id="characters" class="character-grid"></div>
+
+      <div class="section-head dialogue-head"><div><span class="step">02</span><div><h2>اكتب الحوار</h2><p>اكتب النص بالطريقة اللي عايز الشخصية تنطقه بيها</p></div></div><span id="charCount" class="counter">0 / 5000</span></div>
+      <div class="editor-card">
+        <div class="editor-toolbar"><span class="live-dot"></span><span>نص المشهد</span><span class="toolbar-hint">يدعم العربية وعلامات الترقيم</span></div>
+        <textarea id="script" maxlength="5000" placeholder="اكتب الحوار هنا...&#10;&#10;مثال: يا جدعان... هو إنتوا لسه واقفين هنا؟"></textarea>
+        <div class="editor-footer"><span>نصيحة: استخدم (...) للوقفات و(!) للتأكيد.</span><button id="clearText" class="text-btn">مسح النص</button></div>
+      </div>
+
+      <div class="section-head settings-head"><div><span class="step">03</span><div><h2>إعدادات الأداء</h2><p>تحكم في طريقة إلقاء الشخصية</p></div></div></div>
+      <div class="settings-card">
+        <div class="setting"><div><b>سرعة الكلام</b><small>أبطأ ← أسرع</small></div><strong id="speedVal">0.92</strong><input id="speed" type="range" min="0.7" max="1.2" step="0.01" value="0.92"></div>
+        <div class="setting"><div><b>ثبات الأداء</b><small>تنويع أقل ← تنويع أكثر</small></div><strong id="stabilityVal">0.55</strong><input id="stability" type="range" min="0" max="1" step="0.01" value="0.55"></div>
+        <div class="setting"><div><b>التعبير</b><small>هادئ ← معبّر</small></div><strong id="styleVal">0.25</strong><input id="style" type="range" min="0" max="1" step="0.01" value="0.25"></div>
+      </div>
+
+      <div class="generate-row"><div><b>جاهز تسجّل المشهد؟</b><small>هيتم إنشاء ملف MP3 للشخصية المختارة</small></div><button id="generate" class="generate-btn"><span>✦</span> توليد الصوت</button></div>
+      <div id="message" class="message" role="status"></div>
+
+      <section id="result" class="result-card hidden">
+        <div class="result-title"><div class="audio-icon">♫</div><div><b>الصوت جاهز</b><small id="resultName">الريس شلبي</small></div><span class="success">تم التوليد</span></div>
+        <audio id="audio" controls></audio>
+        <a id="download" class="download-btn" download="character-voice.mp3">↓ تحميل الصوت MP3</a>
+      </section>
+
+      <footer>CHARACTER VOICE STUDIO <span>•</span> مساحة إنتاج صوتية للشخصيات</footer>
+    </section>
+  </main>
+</div>
+
+<div id="modal" class="modal hidden">
+  <div class="modal-box">
+    <button id="closeModal" class="close">×</button>
+    <div class="eyebrow">NEW CHARACTER</div><h2>إضافة شخصية</h2><p>أدخل اسم الشخصية وVoice ID الخاص بصوتها من مزود الصوت.</p>
+    <label>اسم الشخصية</label><input id="newName" placeholder="مثال: عم فوزي">
+    <label>Voice ID</label><input id="newVoice" placeholder="الصق Voice ID هنا" dir="ltr">
+    <div class="modal-actions"><button id="saveCharacter" class="generate-btn">حفظ الشخصية</button><button id="cancelModal" class="outline-btn">إلغاء</button></div>
+  </div>
+</div>
+<script src="app.js"></script>
+</body>
+</html>
